@@ -21,28 +21,7 @@ const HomeScreen = () => {
   const radius = (screenHeight * 0.35) / 2.1; // 35% of height divided by 2 to get radius
 
   // Use the custom hook for sound management
-  const doit=()=>{
-    notifee.displayNotification({
-      title: '<p style="color: #4caf50;"><b>Styled HTMLTitle</span></p></b></p> &#128576;',
-      subtitle: '&#129395;',
-      body:
-        'The <p style="text-decoration: line-through">body can</p> also be <p style="color: #ffffff; background-color: #9c27b0"><i>styled too</i></p> &#127881;!',
-      android: {
-        channelId:"alarm",
-        color: '#4caf50',
-        actions: [
-          {
-            title: '<b>Dance</b> &#128111;',
-            pressAction: { id: 'dance' },
-          },
-          {
-            title: '<p style="color: #f44336;"><b>Cry</b> &#128557;</p>',
-            pressAction: { id: 'cry' },
-          },
-        ],
-      },
-    });
-  }
+  
   // Open Bluetooth settings
   const openBluetoothSettings = async () => {
     try {
@@ -114,9 +93,7 @@ const HomeScreen = () => {
        <Donut percentage={75} radius={radius} strokeWidth={8} color={colors.secondary} textColor="white" imageSource={Logo} style={styles.logo}/>
        </View>
         <RoundedButton title={!isConnected?'CONNECT':"CONNECTED"} onPress={openBluetoothSettings}/>
-        <TouchableOpacity onPress={doit}>
           <Text style={styles.setAlarmText}>Set alarm</Text>
-        </TouchableOpacity>
         <AlarmSwitch setOpen={setOpen} date={date} />
 
         <Text style={styles.setAlarmText}>
@@ -128,7 +105,7 @@ const HomeScreen = () => {
             if (isPlaying) {
               stopAlarmSound(); // Stop sound if it's playing
             } else {
-              playSound(selectedTune); // Play sound if it's not playing
+             playSound(selectedTune); // Play sound if it's not playing
             }
             setIsPlaying(!isPlaying); // Toggle play state
           }} />

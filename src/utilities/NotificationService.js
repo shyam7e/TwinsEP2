@@ -292,6 +292,6 @@ export const initializeSound = async () => {
       alarmSound = await loadSound(defaultAlarmSound); // Load sound once when the app is initialized
     }
   } catch (error) {
-    console.error('Error initializing sound:', error);
+    console.log('Error initializing sound:', error);
   }
 };
