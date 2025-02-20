@@ -140,8 +140,12 @@ const snoozeAlarm = async () => {
 };
 
 // Function to create a daily repeating alarm notification
-export const setAlarm = async (title, body, hour, minute, soundFile = defaultAlarmSound) => {
+export const setAlarm = async (title, body, hour, minute, soundFile = defaultAlarmSound,isAlarmSet) => {
 
+  if (!isAlarmSet) {
+    console.log("Alarm is not set. Skipping notification creation.");
+    return;
+  }
 
   try {
     notifee.getNotificationSettings().then((settings) => {
@@ -237,10 +241,14 @@ export const setAlarm = async (title, body, hour, minute, soundFile = defaultAla
 };
 
 // Function to handle foreground notifications
-export const handleNotificationEvents = () => {
+export const handleNotificationEvents = (isAlarmSet) => {
 
   notifee.onForegroundEvent(async({ type, detail }) => {
     console.log("foreground")
+    if (!isAlarmSet) {
+      console.log("Alarm is not set, skipping notification.");
+      return;
+    }
     const selectedTune = await AsyncStorage.getItem('selectedTune') || defaultAlarmSound; // Default fallback
 
     if(type===EventType.DELIVERED)
@@ -264,6 +272,10 @@ export const handleNotificationEvents = () => {
   
   notifee.onBackgroundEvent(async({ type, detail }) => {
     console.log("background")
+    if (!isAlarmSet) {
+      console.log("Alarm is not set, skipping notification.");
+      return;
+    }
     const selectedTune = await AsyncStorage.getItem('selectedTune') || defaultAlarmSound; // Default fallback
 
     playSound(selectedTune)

@@ -3,8 +3,7 @@ import React, {useState} from 'react';
 import {colors} from '../config/styles';
 import ToggleSwitch from 'toggle-switch-react-native';
 import { formatTime,getAMPM } from '../utilities/helperFunctions';
-const AlarmSwitch = ({setOpen,date}) => {
-  const [isAlarmSet, setIsAlarmSet] = useState(false);
+const AlarmSwitch = ({setOpen,date,isAlarmSet,setIsAlarmSet}) => {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.timeTextContainer} onPress={()=>{setOpen(true)}}>
