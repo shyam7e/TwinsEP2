@@ -18,7 +18,7 @@ const AlarmSwitch = ({setOpen,date,isAlarmSet,setIsAlarmSet}) => {
             isAlarmSet ? styles.offPosition : styles.onPosition,
             !isAlarmSet && {color: colors.ternary},
           ]}>
-          {isAlarmSet ? 'ON' : 'OFF'}
+          {!isAlarmSet ? 'ON' : 'OFF'}
         </Text>
         <ToggleSwitch
           trackOffStyle={{
@@ -78,14 +78,17 @@ const styles = StyleSheet.create({
     marginTop: 4,
     fontFamily: 'Nunito-Regular',
   },
-  statusText: {
-    position: 'absolute',
-    color: '#fff',
-    fontSize: 12,
-    zIndex: 10,
-    paddingHorizontal: 6,
-    fontFamily: 'Nunito-Regular',
-  },
+ statusText: {
+  position: 'absolute',
+  color: '#fff',
+  fontSize: 12,
+  zIndex: 0,              // 👈 LOWER
+  elevation: 0,           // 👈 ANDROID
+  paddingHorizontal: 6,
+  fontFamily: 'Nunito-Regular',
+  pointerEvents: 'none',
+}
+,
   onPosition: {
     right: 15,
   },
@@ -93,7 +96,10 @@ const styles = StyleSheet.create({
     left: 15,
   },
   toggleSwitchStyle: {
-    marginHorizontal: 10,
-    width: 80,
-  },
+  marginHorizontal: 10,
+  width: 80,
+  zIndex: 5,              // 👈 HIGHER
+  elevation: 5,           // 👈 ANDROID
+}
+
 });

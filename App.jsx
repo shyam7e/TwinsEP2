@@ -6,9 +6,9 @@ import { createStackNavigator } from '@react-navigation/stack';
 import SplashScreen from './src/screens/splashScreen/SplashScreen';
 import HomeScreen from './src/screens/homeScreen/HomeScreen';
 import {handleNotificationEvents, requestPermission,initializeSound,setCategories} from './src/utilities/NotificationService'
-import { TuneProvider } from '../TwinsEarPlug/src/utilities/TuneContext';
 import { AppState } from 'react-native';
 import notifee, { EventType } from '@notifee/react-native';
+import { TuneProvider } from './src/utilities/TuneContext';
 
 
 const Stack = createStackNavigator();
